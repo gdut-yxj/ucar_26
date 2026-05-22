@@ -1,0 +1,7 @@
+<launch>
+  <node name="yolov5_service_node"
+        pkg="ucar_detect"
+        type="run_yolov5_service.sh"
+        output="screen"
+        launch-prefix="bash" />
+</launch>

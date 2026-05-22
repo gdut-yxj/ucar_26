@@ -1,0 +1,11 @@
+<launch>
+  <node pkg="nodelet" type="nodelet" name="camera_manager" args="manager"/>
+  
+  <node pkg="nodelet" type="nodelet" name="ucar_camera_cppversion" 
+        args="load ucar_camera_cppversion/CameraNodelet camera_manager">
+    <param name="device_path" value="/dev/video0"/>
+    <param name="image_width" value="1920"/>
+    <param name="image_height" value="1080"/>
+    <param name="cam_pub_rate" value="30"/>
+  </node>
+</launch>

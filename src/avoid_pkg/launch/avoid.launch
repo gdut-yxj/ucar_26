@@ -1,0 +1,4 @@
+<launch>
+    <node pkg="avoid_pkg" type="avoid_node" name="avoid_node" output="screen"/>
+
+</launch>

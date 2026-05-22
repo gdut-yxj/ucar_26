@@ -1,0 +1,143 @@
+TebLocalPlannerROS:
+
+  # =========================
+  # 📡 里程计与坐标系
+  # =========================
+  odom_topic: odom              # 里程计话题
+  map_frame: /map               # 地图坐标系
+
+  # =========================
+  # ⚡ 加速度限制（影响“起步/刹车/转弯是否激进”）
+  # =========================
+  acc_lim_x: 0.8                # 前向加速度限制
+  acc_lim_y: 0.7                # 横向加速度（差速车一般不用，但TEB保留）
+  acc_lim_theta: 5.0            # 角速度加速度限制
+  acc_lim_x_backwards: 0.2      # 倒车加速度限制（更保守）
+
+  # =========================
+  # 🚀 速度限制（核心：跑多快）
+  # =========================
+  max_vel_x: 5.0                # 最大前进速度
+  max_vel_x_backwards: 0.5      # 最大倒车速度
+  max_vel_y: 1.0               # 横向速度（差速车一般无效，但保留）
+  max_vel_theta: 5.0            # 最大角速度
+
+  # =========================
+  # 🚗 运动学模型
+  # =========================
+  min_turning_radius: 0.01       # 最小转弯半径（0=可原地转）
+  is_footprint_dynamic: false   # 机器人外形是否动态变化
+
+  footprint_model:
+    # robot外形模型（用于碰撞检测）
+    type: "line"                # 使用线模型（简化碰撞）
+    line_start: [-0.16, 0.0]    # 机器人后端点
+    line_end: [0.16, 0.0]       # 机器人前端点
+
+  # =========================
+  # 🎯 目标容差（决定“停得准不准”）
+  # =========================
+  yaw_goal_tolerance: 0.1       # 角度误差容忍
+  xy_goal_tolerance: 0.10       # 位置误差容忍
+  free_goal_vel: false          # 是否允许冲过目标（false=安全停车）
+
+  # =========================
+  # 🧭 时间离散与轨迹采样
+  # =========================
+  dt_ref: 0.2                  # 轨迹采样时间间隔
+  dt_hysteresis: 0.1           # 时间分辨率容差（防抖）
+  min_samples: 3               # 最少轨迹点数
+
+  global_plan_overwrite_orientation: false   # 是否覆盖全局路径方向
+  global_plan_viapoint_sep: 0.1              # 全局路径采样间隔
+  max_global_plan_lookahead_dist: 2.0        # 局部优化参考的全局路径长度
+
+  force_reinit_new_goal_dist: 1.0            # 新目标距离阈值（触发重规划）
+  feasibility_check_no_poses: 3              # 可行性检查点数
+
+  publish_feedback: false                    # 是否发布调试反馈
+  allow_init_with_backwards_motion: false    # 是否允许初始倒车
+
+  exact_arc_length: false                    # 是否精确弧长（计算更重）
+  shrink_horizon_backup: true                # 是否缩小规划视野（防卡死）
+  shrink_horizon_min_duration: 10.0         # 最小缩小持续时间
+
+  # =========================
+  # 🚧 避障参数（非常重要）
+  # =========================
+  min_obstacle_dist: 0.25       # 最小安全距离
+  include_costmap_obstacles: true   # 是否使用costmap障碍物
+
+  costmap_obstacles_behind_robot_dist: 0.5   # 身后障碍检测距离
+
+  inflation_dist: 0.30          # 膨胀距离（障碍物安全缓冲）
+
+  include_dynamic_obstacles: false  # 是否考虑动态障碍物
+
+  legacy_obstacle_association: false
+  obstacle_association_force_inclusion_factor: 0.5
+  obstacle_association_cutoff_factor: 5
+
+  costmap_converter_plugin: ""  # costmap转换插件（空=不用）
+  costmap_converter_spin_thread: true
+  costmap_converter_rate: 5.0
+
+  # =========================
+  # ⚙️ 优化迭代设置（影响计算质量）
+  # =========================
+  no_inner_iterations: 3        # 内层优化次数
+  no_outer_iterations: 3        # 外层优化次数
+  optimization_active: true     # 是否启用优化
+  optimization_verbose: false   # 是否输出优化日志
+  penalty_epsilon: 0.1         # 惩罚函数平滑参数
+
+  # =========================
+  # ⚖️ 权重参数（TEB“性格核心”）
+  # =========================
+
+  weight_acc_lim_x: 2.0         # 加速度约束权重
+  weight_acc_lim_y: 1.5
+  weight_acc_lim_theta: 2.0
+
+  weight_max_vel_x: 2.0         # 最大速度约束权重
+  weight_max_vel_y: 1.0
+  weight_max_vel_theta: 2.5
+
+  weight_kinematics_nh: 2      # 非完整运动约束（差速车关键）
+  weight_kinematics_forward_drive: 20.0  # 前进优先程度
+  weight_kinematics_turning_radius: 20.0 # 转弯约束（很大=不喜欢急转）
+
+  weight_optimaltime: 40        # 时间最优权重（越大越“快”）
+
+  weight_obstacle: 10           # 避障权重（越大越怕撞）
+  weight_viapoint: 120.0        # 跟随全局路径强度（非常高=死跟路径）
+
+  weight_inflation: 0.05        # 膨胀层权重
+  weight_adapt_factor: 2.0      # 自适应权重因子
+
+  # =========================
+  # 🧠 多路径规划（高级功能）
+  # =========================
+  enable_homotopy_class_planning: false  # 是否启用多路径选择
+  enable_multithreading: false            # 是否多线程优化
+
+  max_number_classes: 2         # 最大候选路径数
+
+  selection_cost_hysteresis: 1.0
+  selection_obst_cost_scale: 88.0
+  selection_viapoint_cost_scale: 1.0
+  selection_alternative_time_cost: false
+
+  roadmap_graph_no_samples: 15
+  roadmap_graph_area_width: 5
+
+  h_signature_prescaler: 1.0
+  h_signature_threshold: 0.1
+
+  obstacle_heading_threshold: 0.45
+  visualize_hc_graph: false
+
+  viapoints_all_candidates: true
+  switching_blocking_period: 0.0
+
+  wheelbase: 0.2               # 轮距/轴距（影响运动模型）

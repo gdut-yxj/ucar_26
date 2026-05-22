@@ -1,0 +1,8 @@
+<launch>
+    <rosparam file="$(find ucar_slam_solution)/config/ucar_slam_solution.yaml" command="load"/>
+
+    <node pkg="ucar_slam_solution" type="ucar_slam_solution" name="ucar_slam_solution" output="screen">
+               <param name="solution" value="1"/>
+    </node>
+
+</launch>

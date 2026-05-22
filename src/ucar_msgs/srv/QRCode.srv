@@ -1,0 +1,5 @@
+# QRCode.srv
+
+---
+string qrcode_data  # 响应中的二维码数据（只返回第一个，如有多个你可拓展为 string[]）
+bool success

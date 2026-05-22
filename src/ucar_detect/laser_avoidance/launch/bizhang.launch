@@ -1,0 +1,6 @@
+<launch>
+    <node pkg="laser_avoidance"
+    type="laser_avoidance_node"
+    name="bizhang"
+    output="screen"/>
+</launch>

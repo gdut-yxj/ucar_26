@@ -1,0 +1,10 @@
+pid_controller_sp:
+  pid_controller:
+    kp: 0.3    # 比例系数
+    ki: 0.001   # 积分系数
+    kd: 0.01  # 微分系数
+    integral_limit: 0.3
+    max_angular_speed: 0.3
+    normal_speed_linear_x: 0.1 #常规线速度
+    noline_speed_linear_x: 0.1 #丢线速度
+    noline_speed_yaw: 0.2 #丢线角速度

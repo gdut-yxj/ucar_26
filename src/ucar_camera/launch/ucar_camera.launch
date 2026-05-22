@@ -1,0 +1,4 @@
+<launch>
+  <!-- <node pkg="ucar_camera" name="ucar_camera" type="ucar_camera.py" output="screen" /> -->
+  <node pkg="ucar_camera" name="ucar_camera" type="ucar_camera.py" output="screen" />
+</launch> 

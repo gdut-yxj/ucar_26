@@ -1,0 +1,6 @@
+<launch>
+    <rosparam file="$(find ucar_solution)/config/test1.yaml" command="load"/>
+
+    <node pkg="ucar_solution" type="ucar_solution_test" name="ucar_solution_test" output="screen"></node>
+
+</launch>

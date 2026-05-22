@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+
+  <name>pid_centerline</name>
+  <version>0.0.0</version>
+  <description>The ucar_pid_centerline package</description>
+  <maintainer email="lty@todo.todo">lty</maintainer>
+  <license>TODO</license>
+  
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rm_common</depend>
+  <depend>control_toolbox</depend>
+  <depend>cv_bridge</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf</depend>
+  <depend>eigen</depend>
+  <depend>image_transport</depend>
+  
+  
+
+</package>

@@ -1,0 +1,4 @@
+# Request: 无输入参数
+---
+bool success
+ucar_msgs/TargetInfo[] targets

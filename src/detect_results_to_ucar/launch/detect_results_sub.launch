@@ -1,0 +1,6 @@
+<launch>
+
+    <node pkg="detect_results_to_ucar" type="detect_results_sub.py" name="detect_results_to_ucar" output="screen">
+    </node>
+
+</launch>

@@ -1,0 +1,26 @@
+# ROS 工作空间编译生成的文件夹
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# 编译中间文件和缓存
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.so
+*.a
+
+# ROS 日志和庞大的数据包（一定要忽略 bag包！）
+*.log
+*.bag
+
+# IDE 配置文件 (VSCode, CLion 等)
+.vscode/
+.idea/
+
+# Python 缓存
+__pycache__/
+*.pyc
+

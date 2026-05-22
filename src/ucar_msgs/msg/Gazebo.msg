@@ -1,0 +1,4 @@
+bool start_flag
+bool finish_flag
+string need_project_name
+string get_project_name

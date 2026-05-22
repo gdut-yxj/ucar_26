@@ -1,0 +1,4 @@
+<launch>
+  
+    <node pkg="ucar_detect" type="ucar_detect" name="ucar_detect" output="screen"></node>
+</launch>

@@ -1,0 +1,7 @@
+<library path="lib/libucar_camera_cppversion">
+  <class name="ucar_camera_cppversion/CameraNodelet" 
+         type="ucar_camera_cppversion::CameraNodelet" 
+         base_class_type="nodelet::Nodelet">
+    <description>UCAR Camera Nodelet</description>
+  </class>
+</library>

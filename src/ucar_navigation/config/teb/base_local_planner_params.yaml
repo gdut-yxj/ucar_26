@@ -1,0 +1,93 @@
+TebLocalPlannerROS:
+  odom_topic: odom
+  map_frame: /map
+
+  acc_lim_x: 0.7
+  acc_lim_y: 0.7
+  acc_lim_theta: 1.0
+  acc_lim_x_backwards: 0.2
+
+  max_vel_x: 2.0
+  max_vel_x_backwards: 0.5
+  max_vel_y: 2.0
+  max_vel_theta: 2.0
+
+
+  min_turning_radius: 0.0
+  is_footprint_dynamic: false
+  footprint_model:
+    # type: "polygon"
+    # vertices: [[0.16, 0.11], [-0.16, 0.11], [-0.16, -0.11], [0.16, -0.11]]
+    type: "line"
+    line_start: [-0.16, 0.0]
+    line_end: [0.16, 0.0]
+
+
+  yaw_goal_tolerance: 0.1
+  xy_goal_tolerance: 0.10
+  free_goal_vel: false
+
+  dt_ref: 0.25 # 参考时间分辨率（秒），用于轨迹离散化
+  dt_hysteresis: 0.1 #时间分辨率的滞后容差，防止频繁调整
+  min_samples: 3 #轨迹中的最小样本数
+  global_plan_overwrite_orientation: false
+  global_plan_viapoint_sep: 0.1  # 从全局路径提取路径点的间隔距离
+  max_global_plan_lookahead_dist: 2.0 #考虑优化的全局计划子集的最大长度（累积欧几里得距离）
+  force_reinit_new_goal_dist: 1.0 #强制重新初始化规划器的新目标距离阈值
+  feasibility_check_no_poses: 3   #可行性检查中考虑的位姿数量
+  publish_feedback: false
+  allow_init_with_backwards_motion: false #是否允许第一个动作就是倒车
+  exact_arc_length: false
+  shrink_horizon_backup: true
+  shrink_horizon_min_duration: 10.0 
+
+  min_obstacle_dist: 0.23 #机器人与障碍物的最小安全距离
+  include_costmap_obstacles: true
+  # costmap_obstacles_behind_robot_dist: 1.0
+  costmap_obstacles_behind_robot_dist: 0.5
+  inflation_dist: 0.25 #障碍物膨胀距离(大于最小障碍物距离时生效)
+  include_dynamic_obstacles: false
+  legacy_obstacle_association: false
+  obstacle_association_force_inclusion_factor: 0.5 
+  obstacle_association_cutoff_factor: 5
+  costmap_converter_plugin: ""
+  costmap_converter_spin_thread: true
+  costmap_converter_rate: 5.0
+  #优化迭代参数
+  no_inner_iterations: 3
+  no_outer_iterations: 3
+  optimization_active: true
+  optimization_verbose: false
+  penalty_epsilon: 0.1
+
+  weight_acc_lim_x: 3.0
+  weight_acc_lim_y: 2.0
+  weight_acc_lim_theta: 3.0
+  weight_max_vel_x: 3.5
+  weight_max_vel_y: 1.0
+  weight_max_vel_theta: 2.5
+  weight_kinematics_nh: 10 #调整顺应纵向运动和非顺应横向运动（扫射）之间的权衡。//270
+  weight_kinematics_forward_drive: 10.0
+  weight_kinematics_turning_radius: 1000.0
+  weight_optimaltime: 25 #这个参数是最优时间权重，如果大了，那么车会在直道上快速加速，并且路径规划的也会切内道#  33还不错哦 180简直不要太猛 23 
+  weight_obstacle: 20
+  weight_viapoint: 200.0  #
+  weight_inflation: 0.05
+  weight_adapt_factor: 2.0
+
+  enable_homotopy_class_planning: false
+  enable_multithreading: false
+  max_number_classes: 2 #4 改 2 规划出的最多轨迹数,这个参数是可以解决多个障碍堵路规划抖动问题
+  selection_cost_hysteresis: 1.0
+  selection_obst_cost_scale: 88.0
+  selection_viapoint_cost_scale: 1.0
+  selection_alternative_time_cost: false
+  roadmap_graph_no_samples: 15
+  roadmap_graph_area_width: 5
+  h_signature_prescaler: 1.0
+  h_signature_threshold: 0.1
+  obstacle_heading_threshold: 0.45
+  visualize_hc_graph: false
+  viapoints_all_candidates: true
+  switching_blocking_period: 0.0
+  wheelbase: 0.2

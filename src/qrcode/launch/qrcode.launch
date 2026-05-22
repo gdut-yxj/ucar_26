@@ -1,0 +1,3 @@
+<launch>
+  <node pkg="qrcode" type="qrcode" name="qrcode_service_node" output="screen"/>
+</launch>

@@ -1,0 +1,5 @@
+<launch>
+    <rosparam command = "load" file = "$(find pid_centerline)/config/pid_params.yaml"/>
+    <node name = "pid_centerline" pkg = "pid_centerline" type = "pid_centerline" output = "screen"></node>
+</launch>
+        

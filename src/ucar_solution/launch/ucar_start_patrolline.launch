@@ -1,0 +1,15 @@
+<launch>
+
+    <include file="$(find ydlidar)/launch/ydlidar.launch" > </include>
+    <include file="$(find ucar_camera)/launch/ucar_camera.launch" > </include>
+    <include file="$(find ucar_controller)/launch/tf_server.launch" > </include>
+    <include file="$(find ucar_controller)/launch/base_driver.launch" > </include>
+    <include file="$(find speech_command)/launch/speech_command.launch" > </include>
+    <include file="$(find ucar_scan)/launch/ucar_scan.launch" > </include>
+    <include file="$(find ucar_detect)/launch/ucar_detect.launch" > </include>
+    <include file="$(find ucar_patrolline)/launch/ucar_patrolline.launch" > </include>
+    <include file="$(find ucar_solution)/launch/ucar_solution.launch" > </include>
+    
+
+
+</launch>
